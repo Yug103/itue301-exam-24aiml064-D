@@ -1,0 +1,4 @@
+const colors={booked:'blue','in-transit':'orange','out-for-delivery':'purple',delivered:'green',cancelled:'grey'};
+export default function ParcelCard({trackingId,destinationCity,weightKg,serviceType,status,charge,onCancel}){
+ return <article className="parcel-card"><div className="parcel-head"><div><small>TRACKING ID</small><h3>{trackingId}</h3></div><span className={`status ${colors[status]||'grey'}`}>{status}</span></div>{serviceType==='express'&&<span className="express">EXPRESS</span>}<div className="parcel-grid"><div><small>Destination</small><strong>{destinationCity}</strong></div><div><small>Weight</small><strong>{weightKg} kg</strong></div><div><small>Service</small><strong>{serviceType}</strong></div><div><small>Charge</small><strong>₹{charge}</strong></div></div>{status==='booked'&&<button className="cancel-btn" onClick={()=>onCancel(trackingId)}>Cancel parcel</button>}</article>
+}
