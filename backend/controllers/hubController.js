@@ -1,5 +1,6 @@
 const NodeCache = require('node-cache');
 const Hub = require('../models/Hub');
+const { CITY_PRICES } = require('../utils/cityPricing');
 const cache = new NodeCache({ stdTTL:60, checkperiod:60 });
 
 exports.getHubs = async (req, res, next) => {
@@ -22,4 +23,8 @@ exports.toggleHub = async (req, res, next) => {
     cache.del('hubs:all');
     res.json({ success:true, data:hub });
   } catch (error) { next(error); }
+};
+
+exports.getCities = async (req, res) => {
+  res.json({ success:true, data:Object.keys(CITY_PRICES).map(city=>({ city, rate:CITY_PRICES[city] })) });
 };

@@ -21,7 +21,18 @@ const Hub=require('./models/Hub');
   await Hub.create([
    {name:'Ahmedabad Central Hub',city:'Ahmedabad',pincode:'380001',isOperational:true},
    {name:'Surat Logistics Hub',city:'Surat',pincode:'395001',isOperational:true},
-   {name:'Vadodara West Hub',city:'Vadodara',pincode:'390001',isOperational:false}
+   {name:'Vadodara West Hub',city:'Vadodara',pincode:'390001',isOperational:false},
+   {name:'Rajkot Metro Hub',city:'Rajkot',pincode:'360001',isOperational:true},
+   {name:'Mumbai West Hub',city:'Mumbai',pincode:'400001',isOperational:true},
+   {name:'Pune Central Hub',city:'Pune',pincode:'411001',isOperational:true},
+   {name:'Delhi NCR Hub',city:'Delhi',pincode:'110001',isOperational:true},
+   {name:'Jaipur Central Hub',city:'Jaipur',pincode:'302001',isOperational:true},
+   {name:'Bengaluru Logistics Hub',city:'Bengaluru',pincode:'560001',isOperational:true},
+   {name:'Chennai South Hub',city:'Chennai',pincode:'600001',isOperational:true},
+   {name:'Hyderabad Deccan Hub',city:'Hyderabad',pincode:'500001',isOperational:true},
+   {name:'Kolkata East Hub',city:'Kolkata',pincode:'700001',isOperational:true},
+   {name:'Chandigarh North Hub',city:'Chandigarh',pincode:'160001',isOperational:true},
+   {name:'Indore Central Hub',city:'Indore',pincode:'452001',isOperational:true}
   ]);
   console.log('Seed complete');
   console.log('Customer: customer@swiftparcel.test / Customer@123');

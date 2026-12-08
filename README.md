@@ -116,6 +116,15 @@ The owner quick-login button on the login page fills the owner credentials and r
 | GET | `/api/v1/parcels/my` | Customer | List owned parcels |
 | PATCH | `/api/v1/parcels/:id/cancel` | Owner customer | Cancel booked parcel |
 | PATCH | `/api/v1/parcels/:id/status` | Agent/Admin | Advance delivery status |
+| GET | `/api/v1/hubs/cities` | Public | List supported cities for collection and delivery |
+
+## City collection and route pricing
+- The booking form provides collection-city hubs and a separate receiving-city dropdown.
+- Receiving city must be different from collection city.
+- Public city catalogue: `GET /api/v1/hubs/cities`.
+- Server charge formula: `Standard = round(50 + 20 × weightKg + originCityRate + destinationCityRate)`.
+- Express: `round((50 + 20 × weightKg + originCityRate + destinationCityRate) × 1.5)`.
+- Each supported city has a different route rate, while the frontend also calculates the live estimate before booking.
 
 ## Richardson Maturity Model
 The API is at **Level 2**. It uses resource-oriented URLs and meaningful HTTP methods/status codes for CRUD operations. It does not implement Hypermedia controls (HATEOAS), so it is not Level 3.

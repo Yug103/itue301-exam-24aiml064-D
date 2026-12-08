@@ -2,8 +2,10 @@ const Parcel = require('../models/Parcel');
 const Hub = require('../models/Hub');
 const Customer = require('../models/Customer');
 const parcelEvents = require('../events/parcelEvents');
+const { calculateCityCharge } = require('../utils/cityPricing');
 
-function calculateCharge(weight, serviceType) {
+function calculateCharge(weight, serviceType, originCity, destinationCity) {
+  if (originCity && destinationCity) return calculateCityCharge(originCity,destinationCity,weight,serviceType);
   const base=50+20*weight;
   return Math.round(serviceType==='express'?base*1.5:base);
 }
@@ -14,8 +16,9 @@ exports.bookParcel = async (req,res,next) => {
     const hub=await Hub.findById(originHubId);
     if (!hub) return res.status(400).json({success:false,message:'Invalid origin hub'});
     if (!hub.isOperational) return res.status(400).json({success:false,message:'Origin hub is not operational'});
+    if (hub.city.trim().toLowerCase()===String(destinationCity).trim().toLowerCase()) return res.status(400).json({success:false,message:'Destination city must be different from the collection city'});
     const trackingId='SP'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,7).toUpperCase();
-    const parcel=await Parcel.create({ trackingId,customerId:req.user.id,originHubId,destinationCity,weightKg,serviceType,charge:calculateCharge(weightKg,serviceType),status:'booked' });
+    const parcel=await Parcel.create({ trackingId,customerId:req.user.id,originHubId,destinationCity,weightKg,serviceType,charge:calculateCharge(weightKg,serviceType,hub.city,destinationCity),status:'booked' });
     const customer=await Customer.findById(req.user.id).select('email');
     res.status(201).json({success:true,data:parcel});
     setImmediate(() => {
