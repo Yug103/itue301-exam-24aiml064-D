@@ -61,7 +61,7 @@ Windows with MongoDB installed:
 Get-Service MongoDB
 Start-Service MongoDB
 ```
-Default connection: `mongodb://127.0.0.1:27017/swiftparcel`
+Default connection: `mongodb://localhost:27017/swiftparcel`
 
 ## Environment setup
 Copy examples and adjust values:
