@@ -101,6 +101,9 @@ npm run build
 ## Seed credentials
 - Customer: `customer@swiftparcel.test` / `Customer@123`
 - Agent: `agent@swiftparcel.test` / `Agent@123`
+- Owner: `owner@swiftparcel.test` / `Owner@123`
+
+The owner quick-login button on the login page fills the owner credentials and redirects to `/owner` after successful authentication. The owner dashboard monitors every parcel and hub, summarizes status/revenue/customer counts, and is backed by the owner-only `GET /api/v1/parcels/all` endpoint.
 
 ## API endpoints
 | Method | Endpoint | Access | Purpose |

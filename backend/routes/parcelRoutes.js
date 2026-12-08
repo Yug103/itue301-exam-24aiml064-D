@@ -6,5 +6,6 @@ const c=require('../controllers/parcelController');
 router.post('/',authGuard,authorize('customer'),validateParcel,c.bookParcel);
 router.get('/my',authGuard,authorize('customer'),c.myParcels);
 router.patch('/:id/cancel',authGuard,authorize('customer'),c.cancelParcel);
-router.patch('/:id/status',authGuard,authorize('agent','admin'),c.updateStatus);
+router.patch('/:id/status',authGuard,authorize('agent','owner','admin'),c.updateStatus);
+router.get('/all',authGuard,authorize('owner','admin'),c.allParcels);
 module.exports=router;

@@ -54,3 +54,10 @@ exports.updateStatus = async (req,res,next) => {
     res.json({success:true,data:parcel});
   } catch(error){next(error)}
 };
+
+exports.allParcels = async (req,res,next) => {
+  try {
+    const parcels=await Parcel.find().populate('customerId','name email phone').populate('originHubId','name city').sort({createdAt:-1});
+    res.json({success:true,data:parcels});
+  } catch(error){next(error)}
+};
